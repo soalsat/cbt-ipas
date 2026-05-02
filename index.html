@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBT SAT IPAS Kelas 6</title>
+  <style>
+    * { box-sizing: border-box; }
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #134e4a;
+      --accent: #2563eb;
+      --accent-soft: #bfdbfe;
+      --gold: #22c55e;
+      --success: #15803d;
+      --danger: #b83232;
+      --text: #1f2937;
+      --muted: #45656d;
+      --cream: #ecfeff;
+      --paper: rgba(247, 254, 252, 0.94);
+      --border: rgba(20, 184, 166, 0.22);
+      --shadow: 0 18px 45px rgba(15, 78, 74, 0.15);
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 12% 18%, rgba(34, 197, 94, 0.22), transparent 20%),
+        radial-gradient(circle at 88% 18%, rgba(37, 99, 235, 0.22), transparent 24%),
+        radial-gradient(circle at 82% 82%, rgba(20, 184, 166, 0.18), transparent 22%),
+        repeating-linear-gradient(135deg, rgba(255,255,255,0.18) 0 12px, rgba(255,255,255,0.04) 12px 24px),
+        linear-gradient(135deg, #dcfce7, #f0fdfa 45%, #dbeafe);
+      background-attachment: fixed;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0.22;
+      background-image:
+        radial-gradient(circle at 20px 20px, rgba(20,184,166,0.16) 0 2px, transparent 2px),
+        radial-gradient(circle at 70px 55px, rgba(37,99,235,0.14) 0 2px, transparent 2px),
+        linear-gradient(45deg, transparent 0 48%, rgba(34,197,94,0.1) 48% 52%, transparent 52% 100%);
+      background-size: 90px 90px, 90px 90px, 120px 120px;
+      mix-blend-mode: multiply;
+    }
+    .container { max-width: 1120px; margin: auto; padding: 20px; position: relative; z-index: 1; }
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 24px;
+      margin-bottom: 18px;
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(8px);
+      position: relative;
+      overflow: hidden;
+    }
+    .card::after {
+      content: "";
+      position: absolute;
+      inset: auto -35px -35px auto;
+      width: 160px;
+      height: 160px;
+      background: radial-gradient(circle, rgba(37,99,235,0.13), transparent 68%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+    .hidden { display: none !important; }
+    .center { text-align: center; }
+    h1, h2, h3 { margin-top: 0; }
+    h1 { font-size: 34px; letter-spacing: -0.5px; }
+    h2 { color: #1f3d3a; }
+    .school-title {
+      max-width: 720px;
+      margin: 0 auto 24px;
+      padding: 16px 18px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.66);
+      border: 1px solid rgba(20, 184, 166, 0.18);
+      box-shadow: 0 10px 24px rgba(15, 78, 74, 0.07);
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .school-title .school-kop {
+      font-size: 12px;
+      letter-spacing: 0.7px;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .school-title .school-name {
+      font-size: 20px;
+      letter-spacing: -0.2px;
+      color: var(--primary-dark);
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+    .school-title .school-address {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    #accessPage, #loginPage, #resultPage {
+      max-width: 900px;
+      margin: 12px auto 18px;
+    }
+    #accessPage h1, #loginPage h1 {
+      margin-bottom: 8px;
+    }
+    input, button {
+      width: 100%;
+      padding: 14px;
+      margin: 8px 0;
+      border-radius: 14px;
+      border: 1px solid #badbd8;
+      font-size: 16px;
+    }
+    input { background: rgba(255,255,255,0.95); }
+    input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+    .password-wrapper { position: relative; width: 100%; }
+    .password-wrapper input { padding-right: 56px; }
+    .toggle-password {
+      position: absolute;
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      box-shadow: none;
+      color: #45656d;
+      cursor: pointer;
+    }
+    .toggle-password:hover {
+      filter: none;
+      transform: translateY(-50%);
+      background: rgba(20, 184, 166, 0.12);
+      color: var(--accent);
+    }
+    .toggle-password:focus {
+      outline: none;
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+    .toggle-password svg { width: 22px; height: 22px; pointer-events: none; }
+    button {
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 10px 18px rgba(15, 78, 74, 0.18);
+      transition: 0.18s ease;
+    }
+    button:hover { filter: brightness(0.98); transform: translateY(-1px); }
+    button.secondary { background: #55706d; box-shadow: none; }
+    button.danger { background: #b83232; box-shadow: none; }
+    button.success { background: #15803d; box-shadow: none; }
+    .topbar { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; }
+    .badge {
+      background: linear-gradient(135deg, #134e4a, #0f766e);
+      color: white;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 20px;
+      text-align: center;
+      min-width: 112px;
+    }
+    .meta { color: var(--muted); margin-top: 6px; }
+    .question-number {
+      display: inline-block;
+      color: var(--primary-dark);
+      background: rgba(20,184,166,0.12);
+      font-weight: bold;
+      padding: 8px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .question-text { font-size: 20px; line-height: 1.65; margin-bottom: 18px; white-space: pre-line; }
+    .option {
+      display: block;
+      padding: 15px;
+      border: 1px solid #badbd8;
+      border-radius: 16px;
+      margin: 10px 0;
+      cursor: pointer;
+      background: rgba(255,255,255,0.78);
+      transition: 0.18s;
+    }
+    .option:hover { background: rgba(20,184,166,0.08); border-color: var(--accent); }
+    .option input { width: auto; margin-right: 10px; }
+    .option.selected {
+      background: rgba(37,99,235,0.12);
+      border-color: var(--accent);
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.10);
+    }
+    .actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+    .nav-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(46px, 1fr)); gap: 8px; }
+    .nav-grid button { padding: 10px; color: #0f2f2d; background: #d9f4ee; box-shadow: none; }
+    .nav-grid button.answered { background: #15803d; color: white; }
+    .nav-grid button.active { background: linear-gradient(135deg, var(--accent), var(--gold)); color: white; }
+    .result-box {
+      background: linear-gradient(135deg, rgba(34,197,94,0.16), rgba(20,184,166,0.13), rgba(37,99,235,0.13));
+      padding: 24px;
+      border-radius: 20px;
+      margin: 18px 0;
+      font-size: 34px;
+      font-weight: bold;
+      color: #0f2f2d;
+    }
+    .result-actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .note {
+      background: #ecfeff;
+      border: 1px solid #a7f3d0;
+      color: #134e4a;
+      padding: 12px;
+      border-radius: 14px;
+      margin-top: 12px;
+      text-align: left;
+    }
+    .status { color: var(--muted); font-weight: bold; min-height: 24px; }
+    .hero-badge {
+      display: inline-block;
+      padding: 8px 14px;
+      border-radius: 999px;
+      color: var(--primary-dark);
+      background: linear-gradient(135deg, rgba(34,197,94,0.22), rgba(37,99,235,0.16));
+      font-weight: bold;
+      margin-bottom: 12px;
+      border: 1px solid rgba(20,184,166,0.12);
+    }
+    @media (max-width: 720px) {
+      .topbar, .actions, .result-actions { grid-template-columns: 1fr; }
+      h1 { font-size: 28px; }
+      .question-text { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div id="accessPage" class="card center">
+      <div class="school-title">
+        <div class="school-kop">Pemerintah Kabupaten Sampang · Dinas Pendidikan</div>
+        <div class="school-name">UPTD SD Negeri Tamansareh 1</div>
+        <div class="school-address">
+          Desa Tamansareh, Kecamatan Sampang · Sampang 69252<br>
+          sdntamansareh1720@gmail.com
+        </div>
+      </div>
+      <h1>CBT SAT IPAS</h1>
+      <h2>Kelas 6 SD</h2>
+      <p>Masukkan kode akses untuk melanjutkan ke halaman identitas siswa.</p>
+      <div class="password-wrapper">
+        <input id="accessCodeInput" type="password" placeholder="Masukkan kode akses" autocomplete="off" />
+        <button type="button" class="toggle-password" onclick="toggleAccessCode()" aria-label="Tampilkan kode akses">
+          <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+            <circle cx="12" cy="12" r="3"></circle>
+          </svg>
+        </button>
+      </div>
+      <button onclick="checkAccessCode()">Masuk</button>
+      <p class="status" id="accessStatus"></p>
+    </div>
+
+    <div id="loginPage" class="card center hidden">
+      <div class="school-title">
+        <div class="school-kop">Pemerintah Kabupaten Sampang · Dinas Pendidikan</div>
+        <div class="school-name">UPTD SD Negeri Tamansareh 1</div>
+        <div class="school-address">
+          Desa Tamansareh, Kecamatan Sampang · Sampang 69252<br>
+          sdntamansareh1720@gmail.com
+        </div>
+      </div>
+      <h1>CBT SAT IPAS</h1>
+      <h2>Kelas 6 SD</h2>
+      <p>Waktu: 90 menit | Jumlah soal: <span id="totalQuestionText"></span></p>
+      <input id="studentName" type="text" placeholder="Nama siswa" autocomplete="off" />
+      <input id="studentNumber" type="text" placeholder="No. absen" autocomplete="off" />
+      <input id="studentClass" type="text" placeholder="Kelas, contoh: 6A" autocomplete="off" />
+      <button onclick="startExam()">Mulai Ujian</button>
+    </div>
+
+    <div id="examPage" class="hidden">
+      <div class="card topbar">
+        <div>
+          <h2>CBT SAT IPAS</h2>
+          <div class="meta" id="studentInfo"></div>
+        </div>
+        <div class="badge" id="timer">90:00</div>
+      </div>
+
+      <div class="card">
+        <div class="question-number" id="questionTitle"></div>
+        <div class="question-text" id="questionText"></div>
+        <div id="options"></div>
+        <div class="actions">
+          <button class="secondary" onclick="prevQuestion()">Sebelumnya</button>
+          <button onclick="nextQuestion()">Berikutnya</button>
+          <button class="danger" onclick="finishExam(false)">Selesai</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Navigasi Soal</h3>
+        <div class="nav-grid" id="questionNav"></div>
+      </div>
+    </div>
+
+    <div id="resultPage" class="card hidden center">
+      <div class="hero-badge">Hasil Ujian</div>
+      <h1>Terima kasih</h1>
+      <p id="resultIdentity"></p>
+      <div class="result-box" id="scoreBox"></div>
+      <p class="status" id="sheetStatus">Mengirim hasil ke Google Sheet...</p>
+      <div class="result-actions">
+        <button onclick="window.print()">Cetak Hasil</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const ACCESS_CODE = "ILMU88";
+    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz15ma8lDvxQVgGuLdeODjMmIAWgTSQ-d4AyEiY74RZdb9AgnsrYJeh0MOkJ78J4-hkQQ/exec";
+    const questions = [{"text": "Planet yang paling dekat dengan Matahari adalah …", "options": {"A": "Venus", "B": "Merkurius", "C": "Mars", "D": "Bumi"}, "answer": "B"}, {"text": "Bumi berputar pada porosnya disebut …", "options": {"A": "Revolusi", "B": "Rotasi", "C": "Orbit", "D": "Gravitasi"}, "answer": "B"}, {"text": "Matahari merupakan pusat tata surya karena ....", "options": {"A": "paling besar", "B": "memancarkan cahaya sendiri", "C": "dikelilingi planet", "D": "memiliki gravitasi terbesar"}, "answer": "D"}, {"text": "Planet yang memiliki cincin paling jelas adalah ....", "options": {"A": "Mars", "B": "Jupiter", "C": "Saturnus", "D": "Uranus"}, "answer": "C"}, {"text": "Bumi melakukan rotasi yang menyebabkan ....", "options": {"A": "pergantian musim", "B": "siang dan malam", "C": "gerhana bulan", "D": "pasang surut air laut"}, "answer": "B"}, {"text": "Contoh perubahan energi listrik menjadi energi gerak adalah ....", "options": {"A": "setrika", "B": "lampu", "C": "kipas angin", "D": "kompor"}, "answer": "C"}, {"text": "Energi alternatif yang berasal dari sinar matahari adalah energi ....", "options": {"A": "angin", "B": "air", "C": "surya", "D": "panas bumi"}, "answer": "C"}, {"text": "Interaksi manusia dengan lingkungan yang merusak adalah ....", "options": {"A": "reboisasi", "B": "penebangan liar", "C": "penghijauan", "D": "daur ulang"}, "answer": "B"}, {"text": "Kegiatan ekonomi yang menghasilkan barang disebut ....", "options": {"A": "distribusi", "B": "konsumsi", "C": "produksi", "D": "investasi"}, "answer": "C"}, {"text": "Contoh kegiatan distribusi adalah ....", "options": {"A": "petani menanam padi", "B": "pedagang menjual barang", "C": "konsumen membeli barang", "D": "pabrik membuat sepatu"}, "answer": "B"}, {"text": "Sumber daya alam yang dapat diperbarui adalah ....", "options": {"A": "minyak bumi", "B": "batu bara", "C": "air", "D": "emas"}, "answer": "C"}, {"text": "Upaya pelestarian hutan dapat dilakukan dengan cara ....", "options": {"A": "penebangan liar", "B": "reboisasi", "C": "pembakaran hutan", "D": "eksploitasi"}, "answer": "B"}, {"text": "Planet terdekat dengan Matahari adalah ....", "options": {"A": "Venus", "B": "Merkurius", "C": "Bumi", "D": "Mars"}, "answer": "B"}, {"text": "Gerhana matahari terjadi ketika ....", "options": {"A": "bumi di antara matahari dan bulan", "B": "bulan di antara matahari dan bumi", "C": "matahari di antara bumi dan bulan", "D": "bumi sejajar dengan matahari"}, "answer": "B"}, {"text": "Energi panas disebut juga energi ....", "options": {"A": "kinetik", "B": "listrik", "C": "kalor", "D": "cahaya"}, "answer": "C"}, {"text": "Contoh energi kimia adalah ....", "options": {"A": "baterai", "B": "kipas", "C": "lampu", "D": "radio"}, "answer": "A"}, {"text": "Menjaga kebersihan lingkungan termasuk interaksi ....", "options": {"A": "merusak", "B": "negatif", "C": "positif", "D": "netral"}, "answer": "C"}, {"text": "Orang yang menggunakan barang disebut ....", "options": {"A": "produsen", "B": "distributor", "C": "konsumen", "D": "investor"}, "answer": "C"}, {"text": "Barang yang digunakan untuk memenuhi kebutuhan disebut ....", "options": {"A": "jasa", "B": "produk", "C": "konsumsi", "D": "distribusi"}, "answer": "B"}, {"text": "Contoh sumber daya alam yang tidak dapat diperbarui adalah ....", "options": {"A": "air", "B": "angin", "C": "minyak bumi", "D": "tumbuhan"}, "answer": "C"}, {"text": "Kegiatan menanam kembali hutan disebut ....", "options": {"A": "urbanisasi", "B": "reboisasi", "C": "industrialisasi", "D": "modernisasi"}, "answer": "B"}, {"text": "Perputaran bumi mengelilingi matahari disebut ....", "options": {"A": "rotasi", "B": "revolusi", "C": "orbit", "D": "gravitasi"}, "answer": "B"}, {"text": "Planet yang dikenal sebagai planet merah adalah ....", "options": {"A": "Venus", "B": "Mars", "C": "Jupiter", "D": "Saturnus"}, "answer": "B"}, {"text": "Contoh energi gerak adalah ....", "options": {"A": "air mengalir", "B": "batu diam", "C": "lampu menyala", "D": "kompor panas"}, "answer": "A"}, {"text": "Energi listrik dapat diubah menjadi energi cahaya pada ....", "options": {"A": "kipas", "B": "lampu", "C": "setrika", "D": "blender"}, "answer": "B"}, {"text": "Interaksi sosial terjadi antara ....", "options": {"A": "manusia dan benda", "B": "manusia dan manusia", "C": "manusia dan hewan", "D": "hewan dan tumbuhan"}, "answer": "B"}, {"text": "Kegiatan membeli barang disebut ....", "options": {"A": "produksi", "B": "distribusi", "C": "konsumsi", "D": "investasi"}, "answer": "C"}, {"text": "Contoh pekerjaan di bidang jasa adalah ....", "options": {"A": "petani", "B": "nelayan", "C": "guru", "D": "penambang"}, "answer": "C"}, {"text": "Energi yang dihasilkan dari angin disebut ....", "options": {"A": "energi panas", "B": "energi listrik", "C": "energi angin", "D": "energi kimia"}, "answer": "C"}, {"text": "Salah satu cara menghemat energi adalah ....", "options": {"A": "menyalakan lampu siang hari", "B": "mematikan listrik saat tidak digunakan", "C": "menggunakan alat boros listrik", "D": "membiarkan TV menyala"}, "answer": "B"}];
+
+    let currentQuestion = 0;
+    let answers = Array(questions.length).fill(null);
+    let studentName = "";
+    let studentNumber = "";
+    let studentClass = "";
+    let timeLeft = 90 * 60;
+    let timerInterval;
+    let finished = false;
+
+    document.getElementById("totalQuestionText").innerText = questions.length;
+
+    function toggleAccessCode() {
+      const input = document.getElementById("accessCodeInput");
+      const button = document.querySelector(".toggle-password");
+      const eyeIcon = document.getElementById("eyeIcon");
+
+      if (input.type === "password") {
+        input.type = "text";
+        button.setAttribute("aria-label", "Sembunyikan kode akses");
+        eyeIcon.innerHTML = `
+          <path d="M17.94 17.94A10.94 10.94 0 0 1 12 19C5.5 19 2 12 2 12a20.29 20.29 0 0 1 5.06-5.94"></path>
+          <path d="M9.9 4.24A10.82 10.82 0 0 1 12 4.99C18.5 5 22 12 22 12a20.25 20.25 0 0 1-2.16 3.19"></path>
+          <path d="M14.12 14.12a3 3 0 0 1-4.24-4.24"></path>
+          <path d="M1 1l22 22"></path>
+        `;
+      } else {
+        input.type = "password";
+        button.setAttribute("aria-label", "Tampilkan kode akses");
+        eyeIcon.innerHTML = `
+          <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+          <circle cx="12" cy="12" r="3"></circle>
+        `;
+      }
+      input.focus();
+    }
+
+    function checkAccessCode() {
+      const input = document.getElementById("accessCodeInput").value.trim();
+      const status = document.getElementById("accessStatus");
+      if (input === ACCESS_CODE) {
+        document.getElementById("accessPage").classList.add("hidden");
+        document.getElementById("loginPage").classList.remove("hidden");
+        status.innerText = "";
+      } else {
+        status.innerText = "Kode akses salah.";
+      }
+    }
+
+    document.getElementById("accessCodeInput").addEventListener("keydown", function(event) {
+      if (event.key === "Enter") checkAccessCode();
+    });
+
+    function startExam() {
+      studentName = document.getElementById("studentName").value.trim();
+      studentNumber = document.getElementById("studentNumber").value.trim();
+      studentClass = document.getElementById("studentClass").value.trim();
+
+      if (!studentName || !studentNumber || !studentClass) {
+        alert("Nama, nomor absen, dan kelas wajib diisi.");
+        return;
+      }
+
+      document.getElementById("loginPage").classList.add("hidden");
+      document.getElementById("examPage").classList.remove("hidden");
+      document.getElementById("studentInfo").innerText = `Nama: ${studentName} | No. Absen: ${studentNumber} | Kelas: ${studentClass}`;
+      renderQuestion();
+      renderNav();
+      startTimer();
+    }
+
+    function startTimer() {
+      timerInterval = setInterval(() => {
+        timeLeft--;
+        const minutes = Math.floor(timeLeft / 60);
+        const seconds = timeLeft % 60;
+        document.getElementById("timer").innerText = `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          finishExam(true);
+        }
+      }, 1000);
+    }
+
+    function renderQuestion() {
+      const q = questions[currentQuestion];
+      document.getElementById("questionTitle").innerText = `Soal ${currentQuestion + 1} dari ${questions.length}`;
+      document.getElementById("questionText").innerText = q.text;
+
+      const optionsDiv = document.getElementById("options");
+      optionsDiv.innerHTML = "";
+
+      Object.keys(q.options).forEach(key => {
+        const label = document.createElement("label");
+        label.className = "option" + (answers[currentQuestion] === key ? " selected" : "");
+        label.innerHTML = `
+          <input type="radio" name="answer" value="${key}" ${answers[currentQuestion] === key ? "checked" : ""}>
+          <strong>${key}.</strong> ${q.options[key]}
+        `;
+        label.onclick = () => {
+          answers[currentQuestion] = key;
+          renderQuestion();
+          renderNav();
+        };
+        optionsDiv.appendChild(label);
+      });
+      renderNav();
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("questionNav");
+      nav.innerHTML = "";
+      questions.forEach((_, index) => {
+        const btn = document.createElement("button");
+        btn.innerText = index + 1;
+        if (answers[index]) btn.classList.add("answered");
+        if (index === currentQuestion) btn.classList.add("active");
+        btn.onclick = () => {
+          currentQuestion = index;
+          renderQuestion();
+        };
+        nav.appendChild(btn);
+      });
+    }
+
+    function nextQuestion() {
+      if (currentQuestion < questions.length - 1) {
+        currentQuestion++;
+        renderQuestion();
+      }
+    }
+
+    function prevQuestion() {
+      if (currentQuestion > 0) {
+        currentQuestion--;
+        renderQuestion();
+      }
+    }
+
+    function finishExam(auto = false) {
+      if (finished) return;
+      if (!auto) {
+        const unanswered = answers.filter(a => a === null).length;
+        const confirmFinish = confirm(`Masih ada ${unanswered} soal belum dijawab. Yakin selesai?`);
+        if (!confirmFinish) return;
+      }
+
+      finished = true;
+      clearInterval(timerInterval);
+
+      let correct = 0;
+      let blank = 0;
+      questions.forEach((q, i) => {
+        if (answers[i] === null) blank++;
+        if (answers[i] === q.answer) correct++;
+      });
+      const wrong = questions.length - correct - blank;
+      const score = Math.round((correct / questions.length) * 100);
+
+      const resultData = {
+        mapel: "IPAS",
+        nama: studentName,
+        noAbsen: studentNumber,
+        kelas: studentClass,
+        nilai: score,
+        benar: correct,
+        salah: wrong,
+        kosong: blank
+      };
+
+      localStorage.setItem("hasilCBTIPAS", JSON.stringify(resultData));
+
+      document.getElementById("examPage").classList.add("hidden");
+      document.getElementById("resultPage").classList.remove("hidden");
+      document.getElementById("resultIdentity").innerText = `Nama: ${studentName} | No. Absen: ${studentNumber} | Kelas: ${studentClass}`;
+      document.getElementById("scoreBox").innerHTML = `Nilai: ${score}`;
+
+      sendToGoogleSheet(resultData);
+    }
+
+    function sendToGoogleSheet(data) {
+      const statusEl = document.getElementById("sheetStatus");
+      if (!GOOGLE_SCRIPT_URL || GOOGLE_SCRIPT_URL === "PASTE_URL_APPS_SCRIPT_DI_SINI") {
+        statusEl.innerText = "Google Sheet belum disambungkan. Isi GOOGLE_SCRIPT_URL dulu di kode.";
+        return;
+      }
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      })
+      .then(() => {
+        statusEl.innerText = "Hasil sudah dikirim ke Google Sheet.";
+      })
+      .catch(() => {
+        statusEl.innerText = "Gagal mengirim ke Google Sheet. Cek koneksi atau URL Apps Script.";
+      });
+    }
+  </script>
+</body>
+</html>
